@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOPAGAKISUUDOKU</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="sketch.js"></script>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- 左側視窗：自動生成的數獨介面 -->
+        <div class="chart-panel">
+            <h2 id="sudokuTitle">困難！極限數獨</h2>
+            <div class="sudoku-wrapper">
+                <table id="sudokuTable">
+                    <!-- 由 JS 動態生成 9x9 數獨棋盤 -->
+                </table>
+            </div>
+            <div class="status-msg" id="statusMsg">請填入所有空格以完成數獨</div>
+        </div>
+
+        <!-- 右側視窗：用戶控制與積分面板 -->
+        <div class="control-panel">
+            <h2>玩家面板</h2>
+
+            <!-- 1. 用戶名稱輸入 -->
+            <div class="row">
+                <input type="text" id="playerName" placeholder="輸入ドパガキ大名...">
+            </div>
+
+            <!-- 2. 累積分數與狀態視窗 -->
+            <div class="asset-box">
+                <p>玩家名稱: <span id="displayName" style="color: #fff;">無名ドパガキ</span></p>
+                <p>累積狂熱分數: <span id="totalScore" style="color: #00ffcc; font-weight: bold;">0</span></p>
+                <p>中獎次數: <span id="winCount">0</span> 回</p>
+            </div>
+
+            <!-- 3. 面板顏色自訂 -->
+            <div class="row">
+                <span>狂熱主題色：</span>
+                <input type="color" id="myColor" value="#ff0055">
+            </div>
+
+            <!-- 4. 重置/產生新謎題按鈕 -->
+            <div class="action-row">
+                <button class="action-btn" id="resetBtn">太難了(遺憾洗牌)</button>
+            </div>
+
+            <!-- 5. 故意破版溢出的超長提示區塊 -->
+            <div class="overflow-tip-container">
+                <span id="tipMsg">提示：為了全面性地闡述這項全球廣泛普及且具備極高智力鍛鍊價值之符號排定型 logic-based
+                    演算謎題——即俗稱之「數獨」（Sudoku）——我們有必要針對其底層結構矩陣與嚴謹的運作邏輯規則，進行一場極具條理性、抽象化且事無巨細的學術性解構。首先，本遊戲所依附之實體或虛擬載體，乃由一空間維度為
+                    9*9正交維度分佈之二維方陣格子所建構而成。該二維方陣總計涵蓋了高達 81
+                    個相互獨立卻又在邏輯約束下彼此牽連之單元格（Cells）。在初始狀態下，該網格內僅會提供部分經由特定演算法算定、用以確保全局僅存在唯一解之「預設已知數值」（Given Numerical
+                    Values），其餘單元格則呈空白待填狀態。針對填入數值之限制條件，參與者被嚴格限制僅能選用自自然數集合中取出的正整數符號，亦即包含{1, 2, 3, 4, 5, 6, 7, 8, 9}
+                    之完備有限集合。值得特別說明的是，此處之數字並非用以執行加、減、乘、除等算術運算，而僅作為具備獨特性之符號標記使用。在整體9*9矩陣中，劃分出之 9
+                    條連續水平方向之橫向單元格序列裡，上述包含 1 至 9 之整數集合必須達到嚴格的映射全覆蓋，且任意單元格間不得出現數值重覆之現象。綜上所述，當且僅當參與者透過演繹推理（Deductive
+                    Reasoning）與消除法（Elimination Techniques），成功將此 81 個單元格完全填滿，且使每一個水平橫列、每一個垂直縱行以及每一個獨立之
+                    3×3 次級網格均同時且完美地滿足前述之三維度互斥性約束條件時，該狀態始被認定為達到最終之完備解（Valid Completed State），而此一邏輯推理歷程亦隨之宣告正式結束。
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全螢幕パチンコ大當選 RGB 跑馬燈特效層 -->
+    <div id="pachinkoOverlay" class="pachinko-overlay hidden">
+        <!-- 全螢幕 RGB 閃爍背景 -->
+        <div class="flash-bg"></div>
+
+        <!-- 動態生成的混沌物件容器 -->
+        <div id="chaosContainer"
+            style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2;">
+        </div>
+
+        <!-- 最上層：跑馬燈黑條 -->
+        <div class="marquee-container">
+            <div class="marquee-text" id="marqueeText">🎉 大當選！！！ +123,456,789,000 分！！ 🎉</div>
+        </div>
+
+        <!-- 最上層：確認按鈕 -->
+        <button id="closeOverlayBtn">狂喜確認 (返回)</button>
+    </div>
+
+</body>
+
+</html>
